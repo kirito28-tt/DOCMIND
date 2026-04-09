@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🧠 DocMind — Full-Stack RAG Document Intelligence Platform
 
 > Upload any document. Ask anything. Get grounded, cited answers — powered by RAG.
@@ -176,3 +177,7 @@ DATABASE_URL=postgresql://docmind:secret@postgres:5432/docmind
 ---
 
 Built by **Kartikay Tomar** · B.Tech CS&IT, KIET Group of Institutions
+=======
+# DOCMIND
+DocMind — Full-Stack RAG Document Intelligence Platform
+>>>>>>> 4eb5bd03c3e9941fb1f46417092a740801413ccd
