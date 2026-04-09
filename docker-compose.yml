@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+    depends_on:
+      - rag-backend
+
+  file-service:
+    build: ./file-service
+    ports:
+      - "4000:4000"
+    volumes:
+      - uploads:/app/uploads
+    environment:
+      - RAG_BACKEND_URL=http://rag-backend:8000
+    depends_on:
+      - rag-backend
+
+  rag-backend:
+    build: ./rag-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/app/chroma
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=docmind
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  uploads:
+  chroma_data:
+  pg_data:
